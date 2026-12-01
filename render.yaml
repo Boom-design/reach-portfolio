@@ -1,0 +1,13 @@
+# Render Blueprint: deploys the portfolio as a free static site.
+# Render runs the build and serves the dist/ folder.
+services:
+  - type: web
+    name: reach-santizo-portfolio
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    headers:
+      # Images, videos and hashed JS/CSS rarely change: let browsers cache them for a week.
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=604800
